@@ -49,6 +49,7 @@ def transform_task(**context) -> str:
         output_path,
         report_path,
         min_group_size=MIN_GROUP_SIZE,
+        expected_year=YEAR,
     )
     return str(output_path)
 
