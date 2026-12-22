@@ -32,6 +32,7 @@ def main() -> None:
         processed_dir / "fato_desempenho_uf.parquet",
         processed_dir / "relatorio_qualidade.json",
         min_group_size=args.min_group_size,
+        expected_year=args.year,
     )
     load = load_to_postgres(
         processed_dir / "fato_desempenho_uf.parquet",
