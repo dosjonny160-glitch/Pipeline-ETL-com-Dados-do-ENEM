@@ -44,13 +44,17 @@ services:
 
   airflow-init:
     <<: *airflow-common
-    command: >
-      bash -c "airflow db migrate &&
-      if ! airflow users list | grep -q '${AIRFLOW_WWW_USER_USERNAME}'; then
-        airflow users create --username '${AIRFLOW_WWW_USER_USERNAME}'
-        --password '${AIRFLOW_WWW_USER_PASSWORD}'
-        --firstname Local --lastname Admin --role Admin --email admin@example.com;
-      fi"
+    command:
+      - bash
+      - -c
+      - |
+        airflow db migrate
+        if ! airflow users list | grep -q "${AIRFLOW_WWW_USER_USERNAME}"; then
+          airflow users create
+          --username "${AIRFLOW_WWW_USER_USERNAME}"
+          --password "${AIRFLOW_WWW_USER_PASSWORD}"
+          --firstname Local --lastname Admin --role Admin --email admin@example.com
+        fi
     restart: "no"
 
   airflow-webserver:
