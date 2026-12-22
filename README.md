@@ -63,7 +63,7 @@ INEP (ZIP oficial)
 
 ## Métricas e granularidade
 
-A saída agrega por ano, UF de aplicação (ou a dimensão geográfica equivalente disponível), sexo, faixa etária, raça/cor, tipo de escola e situação de conclusão, quando esses campos existirem na edição.
+A saída agrega por ano, UF de aplicação (SG_UF_PROVA ou CO_UF_PROVA), sexo, faixa etária, raça/cor, tipo de escola e situação de conclusão, quando esses campos existirem na edição. A UF de residência não é usada como substituta, para manter a definição geográfica consistente.
 
 Para cada área, o pipeline preserva:
 - quantidade de participantes com presença confirmada (quando o campo de presença existe);
