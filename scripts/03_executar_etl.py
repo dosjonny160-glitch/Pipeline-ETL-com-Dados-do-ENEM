@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import sys
 import json
 import os
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from enem_etl.download import download_dataset
 from enem_etl.load import load_to_postgres
