@@ -1,3 +1,5 @@
 # Dados brutos
 
-O script de download grava o ZIP oficial do Inep e o manifesto com URL, tamanho, SHA-256 e data de coleta nesta pasta. O ZIP é ignorado pelo Git por tamanho e por conter microdados em nível de inscrição. Não versionar os arquivos originais nem extrair os registros individuais para fora do ambiente local sem revisar a política de divulgação.
+O pacote ZIP da edição do ENEM é baixado diretamente do portal oficial do Inep pelo script `scripts/01_download.py`. O arquivo permanece local/temporário e não deve ser versionado. O manifesto de download registra URL, edição, tamanho, inventário de CSVs e SHA-256.
+
+Fonte: [Microdados do ENEM — Inep](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem).
