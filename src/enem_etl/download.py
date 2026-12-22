@@ -65,6 +65,11 @@ def download_dataset(
         try:
             with requests.get(url, stream=True, timeout=timeout) as response:
                 response.raise_for_status()
+                final_host = (urlparse(response.url).hostname or "").lower()
+                if final_host not in {"download.inep.gov.br", "www.gov.br", "gov.br"}:
+                    raise ValueError(
+                        f"O redirecionamento saiu do domínio oficial permitido: {final_host}"
+                    )
                 content_type = response.headers.get("Content-Type", "")
                 if "text/html" in content_type.lower():
                     raise ValueError("A URL retornou HTML em vez do pacote ZIP.")
