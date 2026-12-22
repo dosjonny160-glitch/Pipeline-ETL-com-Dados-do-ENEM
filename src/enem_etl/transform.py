@@ -223,6 +223,7 @@ def transform_archive(
     report_path: str | Path,
     chunksize: int = 200_000,
     min_group_size: int = 5,
+    expected_year: int | None = None,
 ) -> dict:
     """Lê CSV do ZIP em chunks e grava apenas estatísticas agregadas em Parquet."""
     inspection = inspect_archive(zip_path)
@@ -261,9 +262,14 @@ def transform_archive(
                 )
 
     aggregated = finalize_aggregates(partials, min_group_size=min_group_size)
+    years_found = sorted(aggregated["ano"].dropna().unique().tolist())
+    if expected_year is not None and years_found != [int(expected_year)]:
+        raise ValueError(
+            f"Edição solicitada {expected_year}, mas o arquivo contém ano(s) {years_found}."
+        )
     report["grupos_agregados"] = int(len(aggregated))
     report["grupos_suprimidos"] = int(aggregated["grupo_suprimido"].sum())
-    report["ano"] = sorted(aggregated["ano"].dropna().unique().tolist())
+    report["ano"] = years_found
     report["ufs"] = sorted(
         aggregated.loc[aggregated["uf"] != "Não informada", "uf"].dropna().unique().tolist()
     )
