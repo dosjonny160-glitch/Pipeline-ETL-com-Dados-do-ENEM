@@ -6,6 +6,8 @@ import json
 import os
 import tempfile
 import zipfile
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -63,7 +65,31 @@ def download_dataset(
     ) as temporary:
         temp_path = Path(temporary.name)
         try:
-            with requests.get(url, stream=True, timeout=timeout) as response:
+            session = requests.Session()
+            retries = Retry(
+                total=7,
+                connect=7,
+                read=4,
+                backoff_factor=3,
+                status_forcelist=(429, 500, 502, 503, 504),
+                allowed_methods=frozenset({"GET"}),
+                respect_retry_after_header=True,
+            )
+            session.mount("https://", HTTPAdapter(max_retries=retries))
+            headers = {
+                "User-Agent": (
+                    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                ),
+                "Accept": "application/zip,application/octet-stream,*/*",
+                "Referer": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem",
+            }
+            with session.get(
+                url,
+                stream=True,
+                timeout=(45, timeout),
+                headers=headers,
+            ) as response:
                 response.raise_for_status()
                 final_host = (urlparse(response.url).hostname or "").lower()
                 if final_host not in {"download.inep.gov.br", "www.gov.br", "gov.br"}:
