@@ -60,13 +60,13 @@ def resolve_schema(columns: Iterable[str]) -> dict:
     areas: dict[str, dict[str, str | None]] = {}
     for suffix, label in AREAS.items():
         score = next(
-            (original[name] for name in (f"NU_NOTA_{suffix.upper()}", f"NOTA_{suffix.upper()}")
-             if name in original),
+            (original[normalize_column_name(name)] for name in (f"NU_NOTA_{suffix.upper()}", f"NOTA_{suffix.upper()}")
+             if normalize_column_name(name) in original),
             None,
         )
         presence = next(
-            (original[name] for name in (f"TP_PRESENCA_{suffix.upper()}", f"PRESENCA_{suffix.upper()}")
-             if name in original),
+            (original[normalize_column_name(name)] for name in (f"TP_PRESENCA_{suffix.upper()}", f"PRESENCA_{suffix.upper()}")
+             if normalize_column_name(name) in original),
             None,
         )
         areas[suffix] = {"nome": label, "nota": score, "presenca": presence}
