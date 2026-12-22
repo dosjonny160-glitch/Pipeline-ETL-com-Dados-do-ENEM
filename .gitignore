@@ -1,0 +1,31 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Dados oficiais e artefatos locais
+/data/raw/*
+!/data/raw/README.md
+/data/processed/*
+!/data/processed/README.md
+/logs/*
+!/logs/README.md
+
+# Credenciais e variáveis privadas
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# IDE e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
