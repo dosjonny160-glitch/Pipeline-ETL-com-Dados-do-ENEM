@@ -1,0 +1,68 @@
+name: Executar ETL real dos microdados do ENEM
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/atualizar-dados-enem.yml"
+      - "scripts/01_download.py"
+      - "scripts/03_executar_etl.py"
+      - "src/enem_etl/**"
+      - "requirements.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  enem-etl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: enem
+          POSTGRES_PASSWORD: enem
+          POSTGRES_DB: enem_dw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U enem -d enem_dw"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ENEM_DW_CONN: postgresql+psycopg2://enem:enem@localhost:5432/enem_dw
+      ENEM_YEAR: "2025"
+      ENEM_MIN_GROUP_SIZE: "20"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Instalar dependências do ETL
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+      - name: Baixar pacote oficial atualizado do Inep e executar ETL
+        run: python scripts/03_executar_etl.py --year 2025 --min-group-size 20 --connection "$ENEM_DW_CONN"
+      - name: Validar testes automatizados
+        run: |
+          ruff check src scripts tests dags
+          pytest -q
+      - name: Publicar somente agregados sem identificadores individuais
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/processed/ano=2025/fato_desempenho_uf.parquet data/processed/ano=2025/relatorio_qualidade.json
+          if git diff --cached --quiet; then
+            echo "Os agregados ENEM 2025 já estão atualizados."
+            exit 0
+          fi
+          git commit -m "data: publish privacy-protected ENEM 2025 aggregates"
+          git push origin main
