@@ -21,10 +21,7 @@ AREAS = {
 }
 ALIASES = {
     "ano": ["NU_ANO", "NU_ANO_ENEM", "ANO", "ANO_ENEM"],
-    "uf": [
-        "SG_UF_PROVA", "CO_UF_PROVA", "SG_UF_RESIDENCIA",
-        "CO_UF_RESIDENCIA", "SG_UF", "UF",
-    ],
+    "uf": ["SG_UF_PROVA", "CO_UF_PROVA", "UF_PROVA"],
     "sexo": ["TP_SEXO", "SEXO"],
     "faixa_etaria": ["TP_FAIXA_ETARIA", "FAIXA_ETARIA"],
     "cor_raca": ["TP_COR_RACA", "COR_RACA"],
