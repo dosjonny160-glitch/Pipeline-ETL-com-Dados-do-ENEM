@@ -197,7 +197,9 @@ def finalize_aggregates(partials: list[pd.DataFrame], min_group_size: int = 5) -
         participants_col = f"participantes_{suffix}"
         if sum_col not in result:
             result[sum_col] = pd.NA
+        if count_col not in result:
             result[count_col] = pd.NA
+        if participants_col not in result:
             result[participants_col] = pd.NA
         result[f"nota_media_{suffix}"] = (
             result[sum_col] / result[count_col].where(result[count_col] > 0)
