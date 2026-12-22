@@ -76,7 +76,7 @@ As áreas são mantidas separadas: Ciências da Natureza, Ciências Humanas, Lin
 ## Requisitos
 
 - Docker Engine e Docker Compose v2;
-- 8 GB de RAM recomendados para edição com microdados completos (a necessidade real depende da edição e do hardware);
+- Memória e armazenamento dimensionados conforme o tamanho do pacote da edição; leitura por chunks reduz a necessidade de carregar a base individual inteira na memória;
 - conexão de internet para baixar o pacote;
 - Python 3.11 para executar testes/ferramentas fora do Airflow.
 
