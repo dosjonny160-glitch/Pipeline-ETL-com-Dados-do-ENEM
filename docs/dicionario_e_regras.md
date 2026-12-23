@@ -50,7 +50,7 @@ O pipeline não usa NU_INSCRICAO como variável analítica ou coluna de saída. 
 - Valores ausentes nunca são preenchidos com zero sem regra explícita.
 - A supressão é aplicada em dois níveis: ao grupo inteiro, quando total_inscritos fica abaixo do limite; e separadamente a cada área. A contagem de participantes é ocultada quando participantes daquela área fica abaixo do limite. A contagem de notas válidas e a média são ocultadas quando notas válidas daquela área ficam abaixo do limite.
 - O limite local padrão é cinco registros por grupo. A execução automatizada de publicação define ENEM_MIN_GROUP_SIZE=20; o limite efetivo deve ser informado ao divulgar qualquer resultado.
-- grupo_suprimido indica somente supressão do grupo inteiro. Uma métrica de área nula também pode significar que a amostra daquela prova não atingiu o limite ou que não havia nota válida; consulte o relatório de qualidade e as regras de cada área.
+- grupo_suprimido indica somente supressão do grupo inteiro. Uma métrica de área nula também pode significar que a amostra correspondente não atingiu o limite ou que não havia nota válida; consulte o relatório de qualidade e as regras de cada área.
 - O campo total_inscritos é a contagem de linhas do arquivo por grupo, não uma afirmação de indivíduos únicos.
 
 A supressão reduz a exposição de grupos pequenos, mas não é uma garantia matemática contra reidentificação por cruzamento de filtros. Antes de divulgar resultados em novos recortes, avalie categorias raras e combinações de atributos que possam permitir inferências indiretas.
