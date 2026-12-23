@@ -74,7 +74,7 @@ def test_presence_is_kept_when_score_is_not_in_source():
     partial, _ = aggregate_chunk(raw, schema)
     result = finalize_aggregates([partial], min_group_size=1)
     assert result.loc[0, "participantes_cn"] == 1
-    assert pd.isna(result.loc[0, "notas_validas_cn"])
+    assert result.loc[0, "notas_validas_cn"] == 0
     assert pd.isna(result.loc[0, "nota_media_cn"])
 
 
