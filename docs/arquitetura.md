@@ -57,7 +57,7 @@ O parâmetro ENEM_MIN_GROUP_SIZE controla o limite mínimo de divulgação. O pa
 
 A supressão ocorre em dois níveis:
 1. **Grupo completo:** quando total_inscritos fica abaixo do limite, total_inscritos e todas as métricas das áreas são ocultados e grupo_suprimido recebe verdadeiro.
-2. **Área de prova:** mesmo quando o grupo geral atinge o limite, cada área é verificada separadamente. Se participantes ou notas válidas da área ficam abaixo do limite, participantes, notas válidas e média daquela área são ocultados.
+2. **Área de prova:** mesmo quando o grupo geral atinge o limite, cada área é verificada separadamente. A contagem de participantes é ocultada se a quantidade de participantes daquela área fica abaixo do limite. A contagem de notas válidas e a média são ocultadas se a quantidade de notas válidas fica abaixo do limite.
 
 A linha da área pode permanecer com valores nulos, e grupo_suprimido continua falso quando apenas a área foi suprimida. Portanto, nulo pode indicar ausência de nota válida ou amostra da área abaixo do limite; não interprete nulo como zero.
 
