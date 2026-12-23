@@ -137,3 +137,25 @@ def test_minimum_group_size_must_be_positive():
     partial, _ = aggregate_chunk(raw, schema)
     with pytest.raises(ValueError, match="inteiro positivo"):
         finalize_aggregates([partial], min_group_size=0)
+
+
+def test_area_metrics_are_suppressed_when_few_candidates_have_valid_scores():
+    raw = pd.DataFrame(
+        {
+            "NU_ANO": ["2025"] * 20,
+            "SG_UF_PROVA": ["CE"] * 20,
+            "TP_SEXO": ["F"] * 20,
+            "TP_FAIXA_ETARIA": ["18"] * 20,
+            "TP_PRESENCA_CN": ["1"] + ["0"] * 19,
+            "NU_NOTA_CN": ["700"] + [""] * 19,
+        }
+    )
+    schema = resolve_schema(raw.columns)
+    partial, _ = aggregate_chunk(raw, schema)
+    result = finalize_aggregates([partial], min_group_size=20)
+
+    assert result.loc[0, "total_inscritos"] == 20
+    assert not result.loc[0, "grupo_suprimido"]
+    assert pd.isna(result.loc[0, "participantes_cn"])
+    assert pd.isna(result.loc[0, "notas_validas_cn"])
+    assert pd.isna(result.loc[0, "nota_media_cn"])
