@@ -228,16 +228,22 @@ def finalize_aggregates(partials: list[pd.DataFrame], min_group_size: int = 5) -
     for suffix in AREAS:
         participants = f"participantes_{suffix}"
         valid_scores = f"notas_validas_{suffix}"
-        area_suppressed = (
-            result[participants].fillna(0).lt(int(min_group_size))
-            | result[valid_scores].fillna(0).lt(int(min_group_size))
+        mean_score = f"nota_media_{suffix}"
+
+        participant_count = pd.to_numeric(result[participants], errors="coerce")
+        valid_score_count = pd.to_numeric(result[valid_scores], errors="coerce")
+
+        # A contagem de presença e a contagem de notas têm populações elegíveis
+        # diferentes; cada métrica deve ser protegida pelo próprio denominador.
+        participants_suppressed = (
+            participant_count.notna() & participant_count.lt(int(min_group_size))
         )
-        area_columns = [
-            participants,
-            valid_scores,
-            f"nota_media_{suffix}",
-        ]
-        result.loc[area_suppressed, area_columns] = pd.NA
+        scores_suppressed = (
+            valid_score_count.notna() & valid_score_count.lt(int(min_group_size))
+        )
+
+        result.loc[participants_suppressed, participants] = pd.NA
+        result.loc[scores_suppressed, [valid_scores, mean_score]] = pd.NA
 
     result["grupo_suprimido"] = suppressed
     return result[OUTPUT_COLUMNS].sort_values(GROUP_COLUMNS).reset_index(drop=True)
