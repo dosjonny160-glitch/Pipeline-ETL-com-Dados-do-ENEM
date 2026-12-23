@@ -6,6 +6,8 @@ Projeto de engenharia e análise de dados para orquestrar a extração, validaç
 
 > **Privacidade e integridade:** os arquivos originais são grandes e não são versionados no Git. O pipeline foi projetado para não transportar identificadores individuais para a camada analítica final: os registros são agregados por UF e grupos demográficos, e a tabela de saída não contém número de inscrição. As colunas e métricas efetivamente disponíveis são verificadas no arquivo baixado; se o leiaute mudar, o processo falha de forma explícita em vez de inferir campos. A ingestão automatizada ainda não concluiu a publicação de um snapshot; por isso, não há resultados agregados finais a interpretar nesta versão.
 
+> **Regra de divulgação:** o limite mínimo é aplicado ao grupo completo e também separadamente às contagens de participantes e às notas válidas de cada área. Assim, uma média não é publicada quando foi calculada com uma amostra menor que o limite configurado. Códigos de presença não reconhecidos interrompem o ETL para revisão do Leia-me, em vez de serem classificados automaticamente como ausência.
+
 ## Objetivo
 
 Entregar um fluxo reprodutível e orquestrado que:
