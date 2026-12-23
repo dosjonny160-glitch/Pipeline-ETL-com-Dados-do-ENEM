@@ -92,7 +92,7 @@ def test_invalid_scores_are_not_treated_as_valid():
     result = finalize_aggregates([partial], min_group_size=1)
     assert diagnostics["notas_invalidas_por_area"]["cn"] == 1
     assert result.loc[0, "participantes_cn"] == 1
-    assert pd.isna(result.loc[0, "notas_validas_cn"])
+    assert result.loc[0, "notas_validas_cn"] == 0
     assert pd.isna(result.loc[0, "nota_media_cn"])
 
 
