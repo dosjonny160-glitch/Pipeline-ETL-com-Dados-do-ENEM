@@ -222,6 +222,23 @@ def finalize_aggregates(partials: list[pd.DataFrame], min_group_size: int = 5) -
         *[f"nota_media_{suffix}" for suffix in AREAS],
     ]
     result.loc[suppressed, value_columns] = pd.NA
+
+    # O tamanho total do grupo não garante anonimato em cada prova:
+    # uma área pode ter poucos participantes/notas válidas dentro de um grupo maior.
+    for suffix in AREAS:
+        participants = f"participantes_{suffix}"
+        valid_scores = f"notas_validas_{suffix}"
+        area_suppressed = (
+            result[participants].fillna(0).lt(int(min_group_size))
+            | result[valid_scores].fillna(0).lt(int(min_group_size))
+        )
+        area_columns = [
+            participants,
+            valid_scores,
+            f"nota_media_{suffix}",
+        ]
+        result.loc[area_suppressed, area_columns] = pd.NA
+
     result["grupo_suprimido"] = suppressed
     return result[OUTPUT_COLUMNS].sort_values(GROUP_COLUMNS).reset_index(drop=True)
 
