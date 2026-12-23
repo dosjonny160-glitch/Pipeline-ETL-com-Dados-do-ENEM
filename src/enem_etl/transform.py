@@ -238,8 +238,12 @@ def finalize_aggregates(partials: list[pd.DataFrame], min_group_size: int = 5) -
         participants_suppressed = (
             participant_count.notna() & participant_count.lt(int(min_group_size))
         )
+        # Zero notas válidas não representa uma amostra pequena de notas:
+        # informa somente que nenhuma observação elegível entrou na média.
         scores_suppressed = (
-            valid_score_count.notna() & valid_score_count.lt(int(min_group_size))
+            valid_score_count.notna()
+            & valid_score_count.gt(0)
+            & valid_score_count.lt(int(min_group_size))
         )
 
         result.loc[participants_suppressed, participants] = pd.NA
