@@ -132,9 +132,16 @@ def _canonical_chunk(chunk: pd.DataFrame, schema: dict) -> tuple[pd.DataFrame, d
         if presence_col is not None:
             presence = pd.to_numeric(chunk[presence_col], errors="coerce")
             known_codes = presence.isin([0, 1, 2])
+            unknown_codes = presence.notna() & ~known_codes
             diagnostics["codigos_presenca_nao_mapeados"][suffix] = int(
-                (presence.notna() & ~known_codes).sum()
+                unknown_codes.sum()
             )
+            if unknown_codes.any():
+                examples = sorted(presence.loc[unknown_codes].unique().tolist())[:5]
+                raise ValueError(
+                    f"Códigos de presença não reconhecidos em {suffix}: {examples}. "
+                    "Confira o Leia-me da edição do ENEM antes de continuar."
+                )
             present = presence.eq(1)
             participants = present.astype("int64")
         else:
@@ -178,6 +185,8 @@ def aggregate_chunk(chunk: pd.DataFrame, schema: dict) -> tuple[pd.DataFrame, di
 
 
 def finalize_aggregates(partials: list[pd.DataFrame], min_group_size: int = 5) -> pd.DataFrame:
+    if int(min_group_size) < 1:
+        raise ValueError("O tamanho mínimo de grupo deve ser um inteiro positivo.")
     if not partials:
         raise ValueError("Não há dados agregados para consolidar.")
     combined = pd.concat(partials, ignore_index=True)
@@ -226,6 +235,10 @@ def transform_archive(
     expected_year: int | None = None,
 ) -> dict:
     """Lê CSV do ZIP em chunks e grava apenas estatísticas agregadas em Parquet."""
+    if int(chunksize) < 1:
+        raise ValueError("chunksize deve ser um inteiro positivo.")
+    if int(min_group_size) < 1:
+        raise ValueError("min_group_size deve ser um inteiro positivo.")
     inspection = inspect_archive(zip_path)
     partials: list[pd.DataFrame] = []
     report = {
