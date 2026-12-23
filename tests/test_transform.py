@@ -115,3 +115,25 @@ def test_inspect_archive_rejects_ambiguous_csvs(tmp_path: Path):
         archive.writestr("DADOS/MICRODADOS_ENEM_2025_B.csv", "a;b\n1;2\n")
     with pytest.raises(ValueError, match="identificar unicamente"):
         inspect_archive(zip_path)
+
+
+def test_unknown_presence_code_is_rejected_instead_of_counted_as_absent():
+    raw = pd.DataFrame(
+        {
+            "NU_ANO": ["2025"],
+            "SG_UF_PROVA": ["CE"],
+            "TP_PRESENCA_CN": ["3"],
+            "NU_NOTA_CN": ["600"],
+        }
+    )
+    schema = resolve_schema(raw.columns)
+    with pytest.raises(ValueError, match="Códigos de presença não reconhecidos"):
+        aggregate_chunk(raw, schema)
+
+
+def test_minimum_group_size_must_be_positive():
+    raw = sample_microdata()
+    schema = resolve_schema(raw.columns)
+    partial, _ = aggregate_chunk(raw, schema)
+    with pytest.raises(ValueError, match="inteiro positivo"):
+        finalize_aggregates([partial], min_group_size=0)
