@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   enem-etl:
     runs-on: ubuntu-latest
@@ -65,4 +69,5 @@ jobs:
             exit 0
           fi
           git commit -m "data: publish privacy-protected ENEM 2025 aggregates"
+          git pull --rebase origin main
           git push origin main
