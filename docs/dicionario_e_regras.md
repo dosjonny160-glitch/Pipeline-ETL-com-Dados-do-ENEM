@@ -48,7 +48,7 @@ O pipeline não usa NU_INSCRICAO como variável analítica ou coluna de saída. 
 - Código de presença igual a 1 conta como presente. Códigos nulos permanecem sem confirmação de presença; códigos não nulos diferentes de 0, 1 ou 2 fazem a execução falhar para que a regra da edição seja conferida, em vez de classificá-los silenciosamente como ausência.
 - Registros com atributos demográficos faltantes permanecem na categoria Não informado.
 - Valores ausentes nunca são preenchidos com zero sem regra explícita.
-- A supressão é aplicada em dois níveis: ao grupo inteiro, quando total_inscritos fica abaixo do limite; e separadamente a cada área, quando participantes ou notas válidas daquela prova ficam abaixo do limite. Nesse segundo caso, participantes, notas válidas e média da área são ocultados.
+- A supressão é aplicada em dois níveis: ao grupo inteiro, quando total_inscritos fica abaixo do limite; e separadamente a cada área. A contagem de participantes é ocultada quando participantes daquela área fica abaixo do limite. A contagem de notas válidas e a média são ocultadas quando notas válidas daquela área ficam abaixo do limite.
 - O limite local padrão é cinco registros por grupo. A execução automatizada de publicação define ENEM_MIN_GROUP_SIZE=20; o limite efetivo deve ser informado ao divulgar qualquer resultado.
 - grupo_suprimido indica somente supressão do grupo inteiro. Uma métrica de área nula também pode significar que a amostra daquela prova não atingiu o limite ou que não havia nota válida; consulte o relatório de qualidade e as regras de cada área.
 - O campo total_inscritos é a contagem de linhas do arquivo por grupo, não uma afirmação de indivíduos únicos.
