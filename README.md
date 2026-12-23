@@ -4,7 +4,7 @@ Projeto de engenharia e análise de dados para orquestrar a extração, validaç
 
 > **Fonte e versão:** os microdados são publicados pelo próprio Inep no portal de Dados Abertos do Gov.br. A edição de 2025 é a mais recente listada na página oficial consultada em 22/12/2026; o arquivo foi atualizado em 01/09/2026 após ajuste no Leia-me. O pacote ZIP é obtido diretamente do domínio oficial download.inep.gov.br. Não atribuímos ao catálogo Dados.gov.br um arquivo que está publicado pelo portal oficial do Inep. [Ver página oficial](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem).
 
-> **Privacidade e integridade:** os arquivos originais são grandes e não são versionados no Git. O pipeline não transporta identificadores individuais para a camada analítica final: os registros são agregados por UF e grupos demográficos, e a tabela de saída não contém número de inscrição. As colunas e métricas efetivamente disponíveis são verificadas no arquivo baixado; se o leiaute mudar, o processo falha de forma explícita em vez de inferir campos.
+> **Privacidade e integridade:** os arquivos originais são grandes e não são versionados no Git. O pipeline foi projetado para não transportar identificadores individuais para a camada analítica final: os registros são agregados por UF e grupos demográficos, e a tabela de saída não contém número de inscrição. As colunas e métricas efetivamente disponíveis são verificadas no arquivo baixado; se o leiaute mudar, o processo falha de forma explícita em vez de inferir campos. A ingestão automatizada ainda não concluiu a publicação de um snapshot; por isso, não há resultados agregados finais a interpretar nesta versão.
 
 ## Objetivo
 
@@ -159,8 +159,8 @@ ruff check src scripts tests dags
 Os microdados públicos são preparados pelo Inep para divulgação; variáveis, cobertura e leiaute devem ser lidos conforme o Leia-me da edição. O projeto não busca reidentificar participantes nem publicar linhas individuais. Mesmo agregados, recortes com baixa contagem podem exigir supressão antes de divulgação; este pipeline inclui parâmetro para o tamanho mínimo do grupo. As notas não medem sozinhas a qualidade de escolas, professores ou redes de ensino, e diferenças entre grupos não demonstram causalidade.
 
 
-## Atualização automatizada e dados publicados
+## Atualização automatizada — publicação pendente
 
-O workflow `.github/workflows/atualizar-dados-enem.yml` baixa diretamente o ZIP oficial do Inep para a edição 2025, valida o pacote, processa os microdados em chunks, agrega por UF e perfil, suprime grupos pequenos e carrega os agregados em PostgreSQL. A execução automatizada utiliza tamanho mínimo de grupo 20. O workflow publica somente o Parquet agregado e o relatório de qualidade; o ZIP bruto e identificadores individuais não são versionados.
+O workflow `.github/workflows/atualizar-dados-enem.yml` está configurado para baixar diretamente o ZIP oficial do Inep para a edição 2025, validar o pacote, processar os microdados em chunks, agregar por UF e perfil, suprimir grupos pequenos e carregar os agregados em PostgreSQL. A execução automatizada utiliza tamanho mínimo de grupo 20. A execução registrada ainda está na etapa de download/processamento e não concluiu as etapas de validação e publicação. Portanto, o Parquet agregado e o relatório de qualidade ainda não devem ser apresentados como artefatos publicados. O ZIP bruto e identificadores individuais não são versionados.
 
 Fonte oficial: [Microdados do ENEM — Inep](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem). O pacote 2025 está no domínio oficial `download.inep.gov.br`.
