@@ -33,7 +33,7 @@ Para cada área do exame:
 - notas_validas = registros elegíveis com nota numérica no intervalo de 0 a 1.000;
 - nota_media = soma das notas elegíveis dividida pela quantidade de notas válidas.
 
-As áreas são mantidas separadas. Ausência de campo de nota não é transformada em zero. Presença com código diferente de 0, 1 ou 2 é contabilizada como código não mapeado no relatório; só o código 1 é tratado como presença confirmada.
+As áreas são mantidas separadas. Ausência de campo de nota não é transformada em zero. Códigos de presença 0, 1 e 2 são reconhecidos; só o código 1 confirma presença. Um código não nulo fora desse conjunto interrompe o ETL com diagnóstico para revisão do Leia-me da edição. Não é convertido automaticamente em ausência.
 
 ## 5. Leitura em chunks
 
@@ -53,6 +53,12 @@ Se alguma etapa falhar, a transação não deixa a tabela final parcialmente sub
 
 ## 7. Supressão de pequenos grupos
 
-O parâmetro ENEM_MIN_GROUP_SIZE controla o limite mínimo de tamanho de grupo, padrão 5. Para grupos abaixo do limite, as métricas de contagem e nota são suprimidas e a coluna grupo_suprimido recebe verdadeiro. A linha permanece para auditoria de cobertura sem exibir o tamanho exato. O limite pode ser elevado conforme a política de divulgação adotada.
+O parâmetro ENEM_MIN_GROUP_SIZE controla o limite mínimo de divulgação. O padrão local é cinco registros; o workflow público define o valor 20. O valor efetivo deve constar dos metadados da execução.
 
-A supressão não substitui revisão de risco de reidentificação; antes de publicação externa, avalie também combinações raras de UF e atributos de perfil.
+A supressão ocorre em dois níveis:
+1. **Grupo completo:** quando total_inscritos fica abaixo do limite, total_inscritos e todas as métricas das áreas são ocultados e grupo_suprimido recebe verdadeiro.
+2. **Área de prova:** mesmo quando o grupo geral atinge o limite, cada área é verificada separadamente. Se participantes ou notas válidas da área ficam abaixo do limite, participantes, notas válidas e média daquela área são ocultados.
+
+A linha da área pode permanecer com valores nulos, e grupo_suprimido continua falso quando apenas a área foi suprimida. Portanto, nulo pode indicar ausência de nota válida ou amostra da área abaixo do limite; não interprete nulo como zero.
+
+A supressão reduz a exposição de grupos pequenos, mas não substitui a revisão de risco de reidentificação. Antes de publicação externa, avalie categorias raras e combinações de atributos que possam permitir inferências indiretas.
